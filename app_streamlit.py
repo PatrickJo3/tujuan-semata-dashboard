@@ -272,7 +272,7 @@ df_ula_f = df_ulasan[mask_ulasan].copy()
 # ==============================================================================
 # 3. HEADER UTAMA, CATATAN DATA PRIMER/DUMMY, & KPI CARDS
 # ==============================================================================
-st.title("☕ Dasbor Pemantauan Bisnis — UMKM Kedai Tujuan Semata")
+st.title("☕ Dashboard Pemantauan Bisnis UMKM Kedai Tujuan Semata")
 st.info(
     "**Transparansi Sumber Data:** Katalog 120 menu (`katalog_menu_tujuan_semata.csv`) merupakan "
     "**data primer asli UMKM Kedai Tujuan Semata**. Data transaksi (`transaksi_member_clean.csv`) "
