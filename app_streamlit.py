@@ -15,7 +15,7 @@ import streamlit as st
 # KONFIGURASI HALAMAN STREAMLIT (SIDE QUEST: DASBOR PEMANTAUAN BISNIS UMKM)
 # ==============================================================================
 st.set_page_config(
-    page_title="Dasbor Bisnis UMKM Tujuan Semata",
+    page_title="Dashboard Bisnis UMKM Tujuan Semata",
     page_icon="☕",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -272,7 +272,7 @@ df_ula_f = df_ulasan[mask_ulasan].copy()
 # ==============================================================================
 # 3. HEADER UTAMA, CATATAN DATA PRIMER/DUMMY, & KPI CARDS
 # ==============================================================================
-st.title("☕ Dashboard Pemantauan Bisnis UMKM Kedai Tujuan Semata")
+st.title("☕ Dashboard Pemantauan UMKM Kedai Tujuan Semata")
 st.info(
     "**Transparansi Sumber Data:** Katalog 120 menu (`katalog_menu_tujuan_semata.csv`) merupakan "
     "**data primer asli UMKM Kedai Tujuan Semata**. Data transaksi (`transaksi_member_clean.csv`) "
@@ -809,7 +809,7 @@ with tab5:
             unsafe_allow_html=True,
         )
 
-    st.subheader("🌐 Integrasi Dasbor ke Aplikasi Web (Tim Full-Stack)")
+    st.subheader("🌐 Integrasi Dashboard ke Aplikasi Web (Tim Full-Stack)")
     ringkasan_json = {
         "umkm": "Kedai Tujuan Semata",
         "periode_filter": {"mulai": str(tgl_mulai), "akhir": str(tgl_akhir)},
@@ -854,7 +854,7 @@ with tab5:
             '  width="100%"\n'
             '  height="900"\n'
             '  style="border:none;border-radius:12px;"\n'
-            '  title="Dasbor Bisnis UMKM Tujuan Semata"\n'
+            '  title="Dashboard Bisnis UMKM Tujuan Semata"\n'
             '></iframe>',
             language="html",
         )
