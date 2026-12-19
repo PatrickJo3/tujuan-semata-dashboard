@@ -1,4 +1,3 @@
-import json
 import os
 import pickle
 from collections import Counter
@@ -12,7 +11,7 @@ import seaborn as sns
 import streamlit as st
 
 # ==============================================================================
-# KONFIGURASI HALAMAN STREAMLIT (SIDE QUEST: DASBOR PEMANTAUAN BISNIS UMKM)
+# KONFIGURASI HALAMAN STREAMLIT (SIDE QUEST: DASHBOARD PEMANTAUAN BISNIS UMKM)
 # ==============================================================================
 st.set_page_config(
     page_title="Dashboard Bisnis UMKM Tujuan Semata",
@@ -272,7 +271,7 @@ df_ula_f = df_ulasan[mask_ulasan].copy()
 # ==============================================================================
 # 3. HEADER UTAMA, CATATAN DATA PRIMER/DUMMY, & KPI CARDS
 # ==============================================================================
-st.title("☕ Dashboard Pemantauan UMKM Kedai Tujuan Semata")
+st.title("☕ Dashboard Pemantauan Bisnis — UMKM Kedai Tujuan Semata")
 st.info(
     "**Transparansi Sumber Data:** Katalog 120 menu (`katalog_menu_tujuan_semata.csv`) merupakan "
     "**data primer asli UMKM Kedai Tujuan Semata**. Data transaksi (`transaksi_member_clean.csv`) "
@@ -310,7 +309,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "💎 Loyalitas Member & Pairing",
     "💬 Sentimen, Komplain & Chatbot",
     "📋 Katalog 120 Menu (Primer)",
-    "🤖 Model Sentimen & Integrasi Web",
+    "🤖 Model Sentimen",
 ])
 
 # ------------------------------------------------------------------------------
@@ -758,19 +757,11 @@ with tab4:
     st.dataframe(df_kat_f[kolom_tampil], use_container_width=True, hide_index=True)
 
 # ------------------------------------------------------------------------------
-# TAB 5: SIMULATOR MODEL SENTIMEN (NB 04) & INTEGRASI WEB FULL-STACK
+# TAB 5: SIMULATOR MODEL SENTIMEN (NB 04)
 # ------------------------------------------------------------------------------
 with tab5:
-    st.subheader("🤖 Uji Prediksi Sentimen Ulasan Pelanggan (Model Notebook 04)")
+    st.subheader("🤖 Uji Prediksi Sentimen Ulasan Pelanggan")
     vec_model, clf_model, model_paths = muat_model_sentimen()
-
-    if vec_model is not None and clf_model is not None:
-        st.success(f"Model Linear SVM + SMOTE aktif dimuat dari `{model_paths[1]}`.")
-    else:
-        st.warning(
-            "File `.pkl` (`sentiment_tfidf_vectorizer.pkl` & `sentiment_linear_svm_smote.pkl`) belum ditemukan "
-            "di folder kerja atau `models/`. Simulator otomatis memakai mode fallback kata kunci sampai file `.pkl` ditambahkan."
-        )
 
     c_sim1, c_sim2 = st.columns([2.2, 1])
     teks_input = c_sim1.text_input(
@@ -804,61 +795,6 @@ with tab5:
         warna_badge = WARNA_SENTIMEN.get(hasil_pred, "#3B82F6")
         st.markdown(
             f"**Hasil Prediksi:** <span style='background-color:{warna_badge};color:white;"
-            f"padding:4px 12px;border-radius:6px;font-weight:bold;'>{hasil_pred.upper()}</span> "
-            f"&nbsp; *(Sumber: {sumber_pred})*",
+            f"padding:4px 12px;border-radius:6px;font-weight:bold;'>{hasil_pred.upper()}</span> ",
             unsafe_allow_html=True,
-        )
-
-    st.subheader("🌐 Integrasi Dashboard ke Aplikasi Web (Tim Full-Stack)")
-    ringkasan_json = {
-        "umkm": "Kedai Tujuan Semata",
-        "periode_filter": {"mulai": str(tgl_mulai), "akhir": str(tgl_akhir)},
-        "catatan_data": "Katalog 120 menu = Data Primer UMKM; Transaksi & Ulasan = Data Dummy Simulasi",
-        "kpi": {
-            "total_menu_aktif": total_menu_aktif,
-            "total_transaksi": total_nota,
-            "total_porsi_terjual": total_porsi,
-            "total_omzet_bersih_rp": int(total_omzet),
-            "kontribusi_omzet_member_persen": round(porsi_member_pct, 1),
-            "rata_rata_rating": round(rata_rating, 2),
-            "persen_order_bermasalah": round(persen_bermasalah, 1),
-        },
-        "distribusi_sentimen": df_ula_f["Label_Sentimen"].value_counts().to_dict(),
-        "top_5_menu_terlaris": (
-            df_trx_f.groupby("Nama_Menu_Terjual")["Qty_Cup_Porsi"]
-            .sum()
-            .sort_values(ascending=False)
-            .head(5)
-            .to_dict()
-        ),
-        "rekomendasi_ambang_poin_member": [100, 200],
-    }
-
-    col_fs1, col_fs2 = st.columns(2)
-    with col_fs1:
-        st.caption("1. Ekspor Ringkasan KPI dalam Format JSON (untuk API / Panel Admin Web)")
-        json_str = json.dumps(ringkasan_json, indent=2, ensure_ascii=False)
-        st.download_button(
-            label="⬇️ Unduh Ringkasan KPI (.json)",
-            data=json_str,
-            file_name="ringkasan_kpi_tujuan_semata.json",
-            mime="application/json",
-        )
-        st.json(ringkasan_json)
-
-    with col_fs2:
-        st.caption("2. Kode Embed Iframe (Setelah Deploy ke Streamlit Community Cloud)")
-        st.code(
-            '<iframe\n'
-            '  src="https://tujuan-semata-dashboard.streamlit.app/?embed=true"\n'
-            '  width="100%"\n'
-            '  height="900"\n'
-            '  style="border:none;border-radius:12px;"\n'
-            '  title="Dashboard Bisnis UMKM Tujuan Semata"\n'
-            '></iframe>',
-            language="html",
-        )
-        st.caption(
-            "Tambahkan parameter `?embed=true` pada URL Streamlit Community Cloud agar tampilan "
-            "header bawaan Streamlit tersembunyi rapi di dalam halaman Admin Web tim Full-Stack."
         )
